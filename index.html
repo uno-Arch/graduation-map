@@ -1,0 +1,2451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes, viewport-fit=cover">
+    <title>毕业去向地图 · 思诚502</title>
+    <style>
+        /* ===== 重置 & 基础 ===== */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        :root {
+            --primary: #4f6ef7;
+            --primary-light: #7a94fa;
+            --primary-dark: #3a56d4;
+            --primary-gradient: linear-gradient(135deg, #4f6ef7 0%, #7a94fa 100%);
+            --accent: #f97373;
+            --accent-light: #ff9a9a;
+            --bg: #f5f7fc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-secondary: #475569;
+            --text-light: #94a3b8;
+            --border: #e2e8f0;
+            --shadow: 0 12px 40px rgba(79, 110, 247, 0.12);
+            --shadow-hover: 0 20px 60px rgba(79, 110, 247, 0.18);
+            --radius: 20px;
+            --radius-sm: 12px;
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --max-width: 1200px;
+            --nav-height: 64px;
+            --tab-height: 50px;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0f172a;
+                --card-bg: #1e293b;
+                --text: #f1f5f9;
+                --text-secondary: #cbd5e1;
+                --text-light: #64748b;
+                --border: #334155;
+                --shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+                --shadow-hover: 0 20px 60px rgba(0, 0, 0, 0.6);
+                --primary: #6d8aff;
+                --primary-light: #9ab0ff;
+                --primary-dark: #4f6ef7;
+                --accent: #f97373;
+                --accent-light: #ff9a9a;
+            }
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: background var(--transition), color var(--transition);
+            padding-top: calc(var(--nav-height) + var(--tab-height) + 16px);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            background-image: radial-gradient(circle at 10% 20%, rgba(79, 110, 247, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(249, 115, 115, 0.03) 0%, transparent 50%);
+        }
+        a {
+            color: var(--primary-light);
+            text-decoration: none;
+        }
+        button {
+            font: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: inherit;
+        }
+        input,
+        textarea,
+        select {
+            font: inherit;
+            color: inherit;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 12px 16px;
+            width: 100%;
+            transition: border var(--transition), box-shadow var(--transition), background var(--transition);
+            outline: none;
+        }
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(79, 110, 247, 0.15);
+            background: var(--card-bg);
+        }
+        textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-light);
+        }
+
+        /* ===== 导航栏 ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: var(--nav-height);
+            background: rgba(var(--card-bg-rgb, 255, 255, 255), 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            transition: background var(--transition), border var(--transition);
+        }
+        :root {
+            --card-bg-rgb: 255, 255, 255;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --card-bg-rgb: 30, 41, 59;
+            }
+            .navbar {
+                background: rgba(15, 23, 42, 0.85);
+            }
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.25rem;
+            letter-spacing: -0.01em;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .navbar-brand .brand-editable {
+            cursor: pointer;
+            padding: 2px 10px;
+            border-radius: 8px;
+            transition: background 0.15s;
+            border: 1px solid transparent;
+            outline: none;
+            background: transparent;
+            font: inherit;
+            font-weight: 700;
+            color: var(--text);
+            min-width: 40px;
+            max-width: 200px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .navbar-brand .brand-editable:hover {
+            background: rgba(79, 110, 247, 0.08);
+        }
+        .navbar-brand .brand-editable:focus {
+            border-color: var(--primary-light);
+            background: rgba(79, 110, 247, 0.06);
+            max-width: 260px;
+            white-space: normal;
+        }
+        .navbar-brand .brand-badge {
+            background: var(--primary-gradient);
+            color: #fff;
+            font-size: 0.65rem;
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            flex-shrink: 0;
+        }
+        .navbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+        .navbar-actions button {
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: var(--bg);
+            color: var(--text-secondary);
+            transition: all var(--transition);
+            border: 1px solid transparent;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .navbar-actions button:hover {
+            background: var(--border);
+            color: var(--text);
+            transform: translateY(-1px);
+        }
+        .navbar-actions .btn-primary {
+            background: var(--primary-gradient);
+            color: #fff;
+            border: none;
+        }
+        .navbar-actions .btn-primary:hover {
+            box-shadow: 0 8px 20px rgba(79, 110, 247, 0.3);
+            transform: translateY(-2px);
+            background: var(--primary-gradient);
+        }
+        .navbar-actions .btn-accent {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+        }
+        .navbar-actions .btn-accent:hover {
+            background: #e86060;
+            box-shadow: 0 8px 20px rgba(249, 115, 115, 0.3);
+            transform: translateY(-2px);
+        }
+        .music-toggle {
+            font-size: 1.3rem;
+            padding: 8px 12px !important;
+            background: transparent !important;
+            border: none !important;
+            color: var(--text-secondary) !important;
+        }
+        .music-toggle:hover {
+            background: var(--bg) !important;
+            transform: none !important;
+        }
+
+        /* ===== Tab 栏 ===== */
+        .tab-bar {
+            position: fixed;
+            top: var(--nav-height);
+            left: 0;
+            right: 0;
+            z-index: 999;
+            height: var(--tab-height);
+            background: rgba(var(--card-bg-rgb, 255, 255, 255), 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            gap: 4px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            transition: background var(--transition), border var(--transition);
+        }
+        .tab-bar::-webkit-scrollbar {
+            height: 0;
+        }
+        .tab-btn {
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            transition: all var(--transition);
+            position: relative;
+            background: transparent;
+            border: none;
+        }
+        .tab-btn:hover {
+            color: var(--text);
+            background: rgba(79, 110, 247, 0.06);
+        }
+        .tab-btn[aria-selected="true"] {
+            color: var(--primary);
+            background: rgba(79, 110, 247, 0.10);
+        }
+        .tab-btn[aria-selected="true"]::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 30%;
+            right: 30%;
+            height: 3px;
+            border-radius: 4px;
+            background: var(--primary-gradient);
+        }
+        @media (prefers-color-scheme: dark) {
+            .tab-btn[aria-selected="true"] {
+                background: rgba(109, 138, 255, 0.15);
+            }
+        }
+
+        /* ===== 主容器 ===== */
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 16px 80px;
+        }
+
+        /* ===== Tab 面板 ===== */
+        .tab-panel {
+            display: none;
+            animation: fadeUp 0.3s ease;
+        }
+        .tab-panel[data-active="true"] {
+            display: block;
+        }
+        @keyframes fadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .tab-panel {
+                animation: none;
+            }
+        }
+
+        /* ===== 统计条 ===== */
+        .stats-bar {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            padding: 16px 0 12px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        .stats-bar strong {
+            color: var(--text);
+            font-weight: 700;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ===== 地图容器 ===== */
+        .map-wrapper {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            position: relative;
+            transition: background var(--transition), box-shadow var(--transition), transform var(--transition);
+            margin-top: 8px;
+            border: 1px solid var(--border);
+            touch-action: none;
+        }
+        .map-wrapper:hover {
+            box-shadow: var(--shadow-hover);
+        }
+        .map-wrapper canvas {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1 / 0.9;
+            touch-action: none;
+            background: #eaf0f6;
+            cursor: grab;
+        }
+        .map-wrapper canvas:active {
+            cursor: grabbing;
+        }
+        @media (prefers-color-scheme: dark) {
+            .map-wrapper canvas {
+                background: #1a2630;
+            }
+        }
+        .map-loading {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(var(--card-bg-rgb, 255, 255, 255), 0.8);
+            backdrop-filter: blur(6px);
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            gap: 16px;
+            z-index: 10;
+            transition: opacity 0.3s;
+        }
+        @media (prefers-color-scheme: dark) {
+            .map-loading {
+                background: rgba(15, 23, 42, 0.85);
+            }
+        }
+        .map-loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .map-loading .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        .map-legend {
+            position: absolute;
+            bottom: 16px;
+            right: 16px;
+            background: rgba(var(--card-bg-rgb, 255, 255, 255), 0.85);
+            backdrop-filter: blur(8px);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border: 1px solid var(--border);
+            z-index: 5;
+            pointer-events: none;
+        }
+        .map-legend .dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent);
+            margin-right: 4px;
+        }
+        .map-legend .dot-pin {
+            display: inline-block;
+            width: 10px;
+            height: 14px;
+            background: var(--accent);
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-45deg);
+            margin-right: 4px;
+        }
+
+        /* ===== 缩放控制 ===== */
+        .zoom-controls {
+            position: absolute;
+            bottom: 70px;
+            right: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            z-index: 6;
+        }
+        .zoom-controls button {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(var(--card-bg-rgb, 255, 255, 255), 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text);
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            user-select: none;
+        }
+        .zoom-controls button:hover {
+            background: var(--card-bg);
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        .zoom-controls button:active {
+            transform: scale(0.92);
+        }
+        @media (prefers-color-scheme: dark) {
+            .zoom-controls button {
+                background: rgba(30, 41, 59, 0.85);
+                border-color: #334155;
+                color: #e8edf2;
+            }
+            .zoom-controls button:hover {
+                background: #1e293b;
+            }
+        }
+
+        /* ===== 模态框 ===== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.25s ease;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+        .modal-box {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            max-width: 520px;
+            width: 100%;
+            padding: 32px 28px 28px;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.25);
+            animation: slideUp 0.3s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+            transition: background var(--transition);
+            border: 1px solid var(--border);
+        }
+        @keyframes slideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px) scale(0.96);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .modal-box {
+                animation: none;
+            }
+        }
+        .modal-box h3 {
+            font-size: 1.3rem;
+            margin-bottom: 4px;
+            color: var(--text);
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+        .modal-box .sub {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+        .modal-box .form-group {
+            margin-bottom: 16px;
+        }
+        .modal-box .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 4px;
+            color: var(--text-secondary);
+        }
+        .modal-box .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+        .modal-box .form-actions button {
+            flex: 1;
+            min-width: 80px;
+            padding: 12px 20px;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: all var(--transition);
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text);
+        }
+        .modal-box .form-actions .btn-confirm {
+            background: var(--primary-gradient);
+            color: #fff;
+            border: none;
+        }
+        .modal-box .form-actions .btn-confirm:hover {
+            box-shadow: 0 8px 24px rgba(79, 110, 247, 0.3);
+            transform: translateY(-2px);
+        }
+        .modal-box .form-actions .btn-cancel {
+            background: transparent;
+            color: var(--text-secondary);
+        }
+        .modal-box .form-actions .btn-cancel:hover {
+            background: var(--border);
+        }
+        .modal-box .hint {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: 8px;
+        }
+        .modal-box textarea {
+            min-height: 120px;
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+        .modal-box .example {
+            background: var(--bg);
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            white-space: pre-wrap;
+            margin: 6px 0;
+            border: 1px solid var(--border);
+            font-family: 'SF Mono', 'Fira Code', monospace;
+        }
+        .import-guide {
+            background: var(--bg);
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin: 8px 0 16px;
+            font-size: 0.85rem;
+            border-left: 4px solid var(--primary-light);
+        }
+        .import-guide strong {
+            color: var(--primary);
+        }
+        .import-guide kbd {
+            background: var(--card-bg);
+            padding: 2px 8px;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            font-size: 0.8rem;
+        }
+
+        /* ===== 图钉列表 ===== */
+        .pin-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+        .pin-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-sm);
+            padding: 16px 18px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+            transition: all var(--transition);
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+        .pin-card:hover {
+            box-shadow: var(--shadow);
+            transform: translateY(-4px);
+            border-color: var(--primary-light);
+        }
+        .pin-card .pin-icon {
+            font-size: 1.8rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+            color: var(--accent);
+        }
+        .pin-card .info {
+            flex: 1;
+            min-width: 0;
+        }
+        .pin-card .info .name {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text);
+        }
+        .pin-card .info .city {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        .pin-card .info .school {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+        .pin-card .info .prov {
+            font-size: 0.7rem;
+            color: var(--text-light);
+            background: var(--bg);
+            padding: 2px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+        .pin-card .del-btn {
+            background: transparent;
+            color: var(--text-light);
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all var(--transition);
+            flex-shrink: 0;
+            line-height: 1;
+        }
+        .pin-card .del-btn:hover {
+            color: #e06060;
+            background: rgba(224, 96, 96, 0.08);
+        }
+        .pin-empty {
+            color: var(--text-light);
+            text-align: center;
+            padding: 40px 0;
+            font-size: 1rem;
+            grid-column: 1 / -1;
+        }
+
+        /* ===== 动态广场 ===== */
+        .feed-area {
+            margin-top: 8px;
+        }
+        .feed-post-box {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+            transition: background var(--transition), box-shadow var(--transition);
+            border: 1px solid var(--border);
+        }
+        .feed-post-box:hover {
+            box-shadow: var(--shadow-hover);
+        }
+        .feed-post-box textarea {
+            border-radius: var(--radius-sm);
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 14px 16px;
+            font-size: 0.95rem;
+            min-height: 70px;
+        }
+        .feed-post-box .feed-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .feed-post-box .feed-actions button {
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            background: var(--primary-gradient);
+            color: #fff;
+            transition: all var(--transition);
+            border: none;
+        }
+        .feed-post-box .feed-actions button:hover {
+            box-shadow: 0 8px 24px rgba(79, 110, 247, 0.3);
+            transform: translateY(-2px);
+        }
+        .feed-post-box .feed-actions .file-label {
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .feed-post-box .feed-actions .file-label:hover {
+            background: var(--border);
+        }
+        .feed-post-box .feed-actions .file-label input {
+            display: none;
+        }
+        .feed-post-box .preview-img {
+            margin-top: 12px;
+            max-width: 100%;
+            max-height: 180px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            object-fit: cover;
+            display: none;
+        }
+        .feed-post-box .preview-img.show {
+            display: block;
+        }
+
+        .feed-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .feed-item {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: all var(--transition);
+            animation: fadeUp 0.3s ease;
+        }
+        .feed-item:hover {
+            box-shadow: var(--shadow-hover);
+        }
+        .feed-item .feed-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .feed-item .feed-author {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--primary);
+        }
+        .feed-item .feed-time {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+        .feed-item .feed-text {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            word-break: break-word;
+            white-space: pre-wrap;
+        }
+        .feed-item .feed-img {
+            margin-top: 12px;
+            max-width: 100%;
+            max-height: 220px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            object-fit: cover;
+        }
+        .feed-item .feed-del {
+            color: var(--text-light);
+            font-size: 0.8rem;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: var(--bg);
+            transition: all var(--transition);
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .feed-item .feed-del:hover {
+            color: #e06060;
+            background: rgba(224, 96, 96, 0.08);
+        }
+        .feed-empty {
+            color: var(--text-light);
+            text-align: center;
+            padding: 40px 0;
+            font-size: 1rem;
+        }
+
+        /* ===== 按钮 ===== */
+        .btn-import {
+            background: var(--primary-gradient);
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+        }
+        .btn-import:hover {
+            box-shadow: 0 8px 24px rgba(79, 110, 247, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* ===== 保存提示 ===== */
+        .save-toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: var(--primary-dark);
+            color: #fff;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transition: all 0.4s ease;
+            z-index: 3000;
+            pointer-events: none;
+            white-space: nowrap;
+            backdrop-filter: blur(8px);
+            background: rgba(58, 86, 212, 0.92);
+        }
+        .save-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        @media (prefers-color-scheme: dark) {
+            .save-toast {
+                background: rgba(30, 41, 59, 0.92);
+                color: #f1f5f9;
+            }
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 640px) {
+            :root {
+                --nav-height: 56px;
+                --tab-height: 44px;
+            }
+            body {
+                padding-top: calc(var(--nav-height) + var(--tab-height) + 8px);
+            }
+            .container {
+                padding: 0 8px 60px;
+            }
+            .navbar {
+                padding: 0 12px;
+            }
+            .navbar-brand {
+                font-size: 1rem;
+            }
+            .navbar-brand .brand-badge {
+                font-size: 0.5rem;
+                padding: 1px 10px;
+            }
+            .navbar-brand .brand-editable {
+                max-width: 100px;
+                font-size: 0.95rem;
+            }
+            .tab-btn {
+                font-size: 0.78rem;
+                padding: 6px 14px;
+            }
+            .modal-box {
+                padding: 20px 16px;
+                margin: 10px;
+                max-width: 100%;
+            }
+            .pin-list {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            .pin-card {
+                padding: 12px 14px;
+            }
+            .pin-card .pin-icon {
+                font-size: 1.4rem;
+            }
+            .map-legend {
+                font-size: 0.6rem;
+                padding: 6px 12px;
+                bottom: 10px;
+                right: 10px;
+                gap: 10px;
+            }
+            .map-legend .dot,
+            .map-legend .dot-pin {
+                width: 8px;
+                height: 8px;
+            }
+            .map-legend .dot-pin {
+                height: 11px;
+            }
+            .stats-bar {
+                font-size: 0.75rem;
+                gap: 12px;
+            }
+            .feed-post-box {
+                padding: 16px 16px;
+            }
+            .feed-item {
+                padding: 16px 16px;
+            }
+            .navbar-actions .btn-primary,
+            .navbar-actions .btn-accent {
+                padding: 6px 12px;
+                font-size: 0.75rem;
+            }
+            .music-toggle {
+                font-size: 1.1rem;
+                padding: 6px 10px !important;
+            }
+            .save-toast {
+                font-size: 0.8rem;
+                padding: 8px 20px;
+                bottom: 20px;
+                white-space: normal;
+                max-width: 90%;
+            }
+            .zoom-controls {
+                bottom: 60px;
+                right: 10px;
+            }
+            .zoom-controls button {
+                width: 34px;
+                height: 34px;
+                font-size: 1rem;
+            }
+            .btn-import {
+                font-size: 0.75rem;
+                padding: 6px 14px;
+            }
+        }
+        @media (max-width: 400px) {
+            .pin-list {
+                grid-template-columns: 1fr;
+            }
+            .tab-bar {
+                padding: 0 8px;
+                gap: 2px;
+            }
+            .tab-btn {
+                font-size: 0.7rem;
+                padding: 4px 10px;
+            }
+            .navbar-brand .brand-editable {
+                max-width: 70px;
+                font-size: 0.85rem;
+            }
+        }
+
+        /* ===== 打印样式 ===== */
+        @media print {
+            body {
+                padding-top: 0 !important;
+                background: #fff !important;
+                color: #000 !important;
+            }
+            .navbar,
+            .tab-bar,
+            .save-toast,
+            .modal-overlay,
+            .music-toggle,
+            .navbar-actions .btn-primary,
+            .navbar-actions .btn-accent,
+            .feed-post-box .feed-actions button,
+            .feed-post-box .file-label,
+            .pin-card .del-btn,
+            .feed-item .feed-del,
+            .zoom-controls,
+            .btn-import {
+                display: none !important;
+            }
+            .tab-panel {
+                display: block !important;
+                animation: none !important;
+                page-break-after: always;
+            }
+            .tab-panel[data-active="true"] {
+                display: block !important;
+            }
+            .tab-panel:not([data-active="true"]) {
+                display: block !important;
+                opacity: 0.6;
+            }
+            .map-wrapper {
+                box-shadow: none !important;
+                border: 1px solid #ccc;
+                border-radius: 8px;
+            }
+            .map-wrapper canvas {
+                background: #f0f4f8 !important;
+                aspect-ratio: 1 / 0.85;
+            }
+            .container {
+                max-width: 100% !important;
+                padding: 0 20px !important;
+            }
+            .pin-list {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .feed-list {
+                gap: 12px;
+            }
+            .feed-item {
+                border: 1px solid #ddd;
+                box-shadow: none !important;
+            }
+            .stats-bar {
+                color: #333 !important;
+            }
+            .stats-bar strong {
+                color: #000 !important;
+            }
+            .modal-box {
+                box-shadow: none !important;
+                border: 1px solid #ccc;
+            }
+            .map-loading {
+                display: none !important;
+            }
+            .map-legend {
+                border: 1px solid #ccc;
+                background: #fafafa !important;
+                color: #333 !important;
+            }
+        }
+
+        /* ===== 工具类 ===== */
+        .mt-8 {
+            margin-top: 8px;
+        }
+        .mt-12 {
+            margin-top: 12px;
+        }
+        .mt-16 {
+            margin-top: 16px;
+        }
+        .mb-8 {
+            margin-bottom: 8px;
+        }
+        .flex-center {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .gap-8 {
+            gap: 8px;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .text-muted {
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+        .w-full {
+            width: 100%;
+        }
+        .hidden {
+            display: none !important;
+        }
+        .retry-btn {
+            margin-top: 12px;
+            padding: 10px 28px;
+            border-radius: 30px;
+            background: var(--primary-gradient);
+            color: #fff;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+        .retry-btn:hover {
+            box-shadow: 0 8px 24px rgba(79, 110, 247, 0.3);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== 导航栏 ===== -->
+    <header class="navbar" role="banner">
+        <div class="navbar-brand">
+            🗺️
+            <input class="brand-editable" id="brandInput" value="思诚502" maxlength="30" aria-label="可编辑的标题" spellcheck="false">
+            <span class="brand-badge">毕业季</span>
+        </div>
+        <div class="navbar-actions">
+            <button class="music-toggle" id="musicToggle" aria-label="切换背景音乐" title="背景音乐">🔊</button>
+            <button class="btn-accent" id="saveBtn" title="保存所有数据">💾 保存</button>
+            <button class="btn-primary" id="printBtn" title="打印为PDF">🖨️ 打印</button>
+        </div>
+    </header>
+
+    <!-- ===== Tab 栏 ===== -->
+    <nav class="tab-bar" role="tablist" aria-label="功能切换">
+        <button class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-map" id="tab-map" data-panel="panel-map">🗺️ 地图</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-pins" id="tab-pins" data-panel="panel-pins">📌 图钉榜</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-feed" id="tab-feed" data-panel="panel-feed">📝 动态广场</button>
+    </nav>
+
+    <!-- ===== 主容器 ===== -->
+    <main class="container">
+
+        <!-- ====== 面板：地图 ====== -->
+        <section class="tab-panel" data-active="true" id="panel-map" role="tabpanel" aria-labelledby="tab-map">
+            <div class="stats-bar" id="statsBar">
+                <span>📍 已标注 <strong id="statPins">0</strong> 位同学</span>
+                <span>🏷️ 覆盖 <strong id="statProvinces">0</strong> 个省份</span>
+                <span>📝 动态 <strong id="statFeeds">0</strong> 条</span>
+            </div>
+            <div class="map-wrapper" id="mapWrapper">
+                <canvas id="mapCanvas" aria-label="中国地图，可点击省份进行标注"></canvas>
+                <div class="map-loading" id="mapLoading">
+                    <div class="spinner"></div>
+                    <span>🌏 加载地图数据...</span>
+                </div>
+                <div class="map-legend">
+                    <span><span class="dot-pin"></span> 图钉</span>
+                    <span><span class="dot" style="background:var(--primary);"></span> 省份</span>
+                </div>
+                <div class="zoom-controls">
+                    <button id="zoomInBtn" aria-label="放大">+</button>
+                    <button id="zoomOutBtn" aria-label="缩小">−</button>
+                    <button id="zoomResetBtn" aria-label="重置">⟲</button>
+                </div>
+            </div>
+            <div class="text-muted mt-8" style="text-align:center;font-size:0.8rem;color:var(--text-light);">
+                💡 滚轮或双指缩放 · 拖动平移 · 点击省份标注
+            </div>
+        </section>
+
+        <!-- ====== 面板：图钉榜 ====== -->
+        <section class="tab-panel" data-active="false" id="panel-pins" role="tabpanel" aria-labelledby="tab-pins">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+                <h2 style="font-size:1.2rem;font-weight:700;color:var(--text);">📌 图钉榜</h2>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                    <span class="text-muted" id="pinCountLabel">共 0 位同学</span>
+                    <button class="btn-import" id="importBtn">📥 导入腾讯文档</button>
+                </div>
+            </div>
+            <div class="pin-list" id="pinList">
+                <div class="pin-empty">暂无标注，去地图上留下你的红色图钉吧 🗺️</div>
+            </div>
+        </section>
+
+        <!-- ====== 面板：动态广场 ====== -->
+        <section class="tab-panel" data-active="false" id="panel-feed" role="tabpanel" aria-labelledby="tab-feed">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+                <h2 style="font-size:1.2rem;font-weight:700;color:var(--text);">📝 动态广场</h2>
+                <span class="text-muted" id="feedCountLabel">共 0 条</span>
+            </div>
+
+            <div class="feed-area">
+                <!-- 发动态 -->
+                <div class="feed-post-box">
+                    <textarea id="feedInput" placeholder="分享你在所在城市的所见所闻… (支持文字和图片)"></textarea>
+                    <div class="feed-actions">
+                        <button id="feedSubmitBtn">✏️ 发布</button>
+                        <label class="file-label">
+                            🖼️ 配图
+                            <input type="file" id="feedImageInput" accept="image/*">
+                        </label>
+                        <span id="feedImageName" class="text-muted" style="font-size:0.75rem;flex:1;"></span>
+                    </div>
+                    <img id="feedPreviewImg" class="preview-img" alt="预览">
+                </div>
+
+                <!-- 动态列表 -->
+                <div class="feed-list" id="feedList">
+                    <div class="feed-empty">还没有动态，快来分享你的故事吧 ✨</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== 标注弹窗 ===== -->
+    <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-box">
+            <h3 id="modalTitle">📍 标注你的去向</h3>
+            <div class="sub" id="modalProvince">省份：<strong>北京市</strong></div>
+            <div class="form-group">
+                <label for="inputName">你的名字 *</label>
+                <input type="text" id="inputName" placeholder="例如：张三" maxlength="20" autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label for="inputCity">去向城市 *</label>
+                <input type="text" id="inputCity" placeholder="例如：上海、成都" maxlength="30" autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label for="inputSchool">学校（选填）</label>
+                <input type="text" id="inputSchool" placeholder="例如：复旦大学" maxlength="50" autocomplete="off">
+            </div>
+            <div class="form-actions">
+                <button class="btn-confirm" id="modalConfirm">✅ 标注</button>
+                <button class="btn-cancel" id="modalCancel">取消</button>
+            </div>
+            <div class="hint">* 同一个省份可标注多位同学，每位同学会留下一个红色图钉</div>
+        </div>
+    </div>
+
+    <!-- ===== 导入弹窗 ===== -->
+    <div class="modal-overlay" id="importModal" role="dialog" aria-modal="true" aria-labelledby="importTitle">
+        <div class="modal-box">
+            <h3 id="importTitle">📥 从腾讯文档导入</h3>
+            <div class="sub">粘贴从腾讯文档复制的表格数据，系统将自动解析并生成图钉。</div>
+
+            <div class="import-guide">
+                <strong>📌 操作步骤</strong><br>
+                1. 在腾讯文档中选中数据（包含姓名、省份、城市、学校）<br>
+                2. 按 <kbd>Ctrl+C</kbd> (或 <kbd>Cmd+C</kbd>) 复制<br>
+                3. 粘贴到下方文本框，支持制表符或逗号分隔
+            </div>
+
+            <div class="form-group">
+                <label>粘贴数据</label>
+                <div class="example">姓名\t省份\t城市\t学校（可选）\n张三\t广东省\t广州\t中山大学\n李四\t北京市\t北京\t清华大学</div>
+                <textarea id="importText" placeholder="在此粘贴数据…"></textarea>
+            </div>
+            <div class="form-actions">
+                <button class="btn-confirm" id="importConfirm">📥 导入</button>
+                <button class="btn-cancel" id="importCancel">取消</button>
+            </div>
+            <div class="hint" id="importStatus"></div>
+        </div>
+    </div>
+
+    <!-- ===== 保存提示 ===== -->
+    <div class="save-toast" id="saveToast">✅ 数据已保存</div>
+
+    <!-- ===== 音频 ===== -->
+    <audio id="bgAudio" loop preload="auto">
+        <source src="Oli Silk - Chill or Be Chilled.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // ================================================================
+        //  数据层
+        // ================================================================
+        const STORAGE_KEY = 'sicheng502_data';
+        const BRAND_KEY = 'sicheng502_brand';
+
+        function getDefaultData() {
+            return { pins: [], feeds: [] };
+        }
+
+        function loadData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const data = JSON.parse(raw);
+                    if (!data.pins) data.pins = [];
+                    if (!data.feeds) data.feeds = [];
+                    return data;
+                }
+            } catch (_) {}
+            return getDefaultData();
+        }
+
+        function saveData(data) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+                return true;
+            } catch (_) { return false; }
+        }
+
+        function loadBrand() {
+            try {
+                const val = localStorage.getItem(BRAND_KEY);
+                if (val) return val;
+            } catch (_) {}
+            return '思诚502';
+        }
+
+        function saveBrand(val) {
+            try {
+                localStorage.setItem(BRAND_KEY, val);
+            } catch (_) {}
+        }
+
+        let appData = loadData();
+
+        function persistAndRefresh() {
+            saveData(appData);
+            renderAll();
+            showToast('✅ 数据已保存');
+            try {
+                const bc = new BroadcastChannel('sicheng502_sync');
+                bc.postMessage({ type: 'sync', data: appData });
+                bc.close();
+            } catch (_) {}
+        }
+
+        // 跨标签页同步
+        try {
+            const bc = new BroadcastChannel('sicheng502_sync');
+            bc.onmessage = function(e) {
+                if (e.data && e.data.type === 'sync' && e.data.data) {
+                    appData = e.data.data;
+                    renderAll();
+                }
+            };
+            window.addEventListener('beforeunload', function() {
+                try { bc.close(); } catch (_) {}
+            });
+        } catch (_) {}
+
+        // ================================================================
+        //  工具函数
+        // ================================================================
+        function genId() {
+            return Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+        }
+
+        function formatTime(ts) {
+            const d = new Date(ts);
+            return d.toLocaleString('zh-CN', { hour12: false });
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('saveToast');
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(el._timer);
+            el._timer = setTimeout(() => el.classList.remove('show'), 2000);
+        }
+
+        function escHtml(str) {
+            if (!str) return '';
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // ================================================================
+        //  地图核心 (固定逻辑尺寸 800x720)
+        // ================================================================
+        const LOGIC_W = 800;
+        const LOGIC_H = 720;
+
+        let mapFeatures = [];
+        let mapDataLoaded = false;
+        let provinceCentroids = {};
+        let mapProjection = null;
+
+        const canvas = document.getElementById('mapCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let viewTransform = {
+            scale: 1,
+            offsetX: 0,
+            offsetY: 0
+        };
+        const MIN_SCALE = 0.5;
+        const MAX_SCALE = 10;
+
+        function createProjection(width, height) {
+            const west = 73,
+                east = 135,
+                south = 4,
+                north = 54;
+            const scaleX = width / (east - west);
+            const scaleY = height / (north - south);
+            const scale = Math.min(scaleX, scaleY) * 0.92;
+            const cx = (west + east) / 2;
+            const cy = (south + north) / 2;
+            const offsetX = width / 2 - cx * scale;
+            const offsetY = height / 2 + cy * scale;
+            return function(lon, lat) {
+                const x = lon * scale + offsetX;
+                const y = -lat * scale + offsetY;
+                return [x, y];
+            };
+        }
+
+        function getFeatureName(feature) {
+            const props = feature.properties || {};
+            return props.name || props.NAME || props.fullname || props.省 || props.省份 || props.name_en || '';
+        }
+
+        function isSouthSea(name) {
+            if (!name) return false;
+            const keywords = ['南海', '诸岛', '南沙', '西沙', '中沙', '东沙', '曾母', '黄岩', '群岛', '岛礁'];
+            return keywords.some(kw => name.includes(kw));
+        }
+
+        function getPolygonCentroid(ring, proj) {
+            if (ring.length < 4) return null;
+            let pts = ring.map(coord => {
+                const [x, y] = proj(coord[0], coord[1]);
+                return { x, y };
+            });
+            let area = 0;
+            let cx = 0,
+                cy = 0;
+            for (let i = 0; i < pts.length - 1; i++) {
+                const p1 = pts[i];
+                const p2 = pts[i + 1];
+                const a = p1.x * p2.y - p2.x * p1.y;
+                area += a;
+                cx += (p1.x + p2.x) * a;
+                cy += (p1.y + p2.y) * a;
+            }
+            area /= 2;
+            if (Math.abs(area) < 1e-10) return null;
+            cx /= (6 * area);
+            cy /= (6 * area);
+            return [cx, cy];
+        }
+
+        async function loadMapData() {
+            const loading = document.getElementById('mapLoading');
+            let geo = null;
+
+            const sources = [
+                'https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json',
+                'https://geojson.cn/api/data/china.json'
+            ];
+
+            for (const url of sources) {
+                try {
+                    const resp = await fetch(url);
+                    if (resp.ok) {
+                        geo = await resp.json();
+                        console.log(`✅ 从 ${url} 加载成功`);
+                        break;
+                    }
+                } catch (_) {}
+            }
+
+            if (!geo || !geo.features || !geo.features.length) {
+                loading.innerHTML = `
+                    <span style="font-size:2rem;">🗺️</span>
+                    <span>地图数据加载失败</span>
+                    <span style="font-size:0.8rem;color:var(--text-light);">
+                        无法从在线服务获取数据，请检查网络连接。
+                    </span>
+                    <button class="retry-btn" onclick="location.reload()">🔄 重新加载</button>
+                `;
+                loading.classList.remove('hidden');
+                return false;
+            }
+
+            mapFeatures = geo.features;
+            mapDataLoaded = true;
+            loading.classList.add('hidden');
+
+            const proj = createProjection(LOGIC_W, LOGIC_H);
+            mapProjection = proj;
+            provinceCentroids = {};
+
+            const mainFeatures = [];
+            const southSeaFeatures = [];
+            for (const f of mapFeatures) {
+                const name = getFeatureName(f);
+                if (isSouthSea(name)) {
+                    southSeaFeatures.push(f);
+                } else {
+                    mainFeatures.push(f);
+                }
+            }
+            console.log(`南海诸岛 features 数量: ${southSeaFeatures.length}`);
+
+            for (const feature of mainFeatures) {
+                const geometry = feature.geometry;
+                if (!geometry) continue;
+                const name = getFeatureName(feature);
+                if (!name) continue;
+
+                let paths = [];
+                if (geometry.type === 'Polygon') {
+                    paths = [geometry.coordinates];
+                } else if (geometry.type === 'MultiPolygon') {
+                    paths = geometry.coordinates;
+                } else continue;
+
+                for (const polygon of paths) {
+                    if (polygon.length === 0) continue;
+                    const ring = polygon[0];
+                    if (ring.length < 4) continue;
+                    const centroid = getPolygonCentroid(ring, proj);
+                    if (centroid) {
+                        provinceCentroids[name] = centroid;
+                        break;
+                    }
+                }
+            }
+
+            mapFeatures = mainFeatures;
+            mapFeatures._southSea = southSeaFeatures;
+
+            viewTransform.scale = 1;
+            viewTransform.offsetX = 0;
+            viewTransform.offsetY = 0;
+            renderMap();
+            renderAll();
+            return true;
+        }
+
+        function renderMap() {
+            if (!mapDataLoaded || !mapFeatures.length) return;
+
+            const rect = canvas.parentElement.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+            const physW = rect.width || 800;
+            const physH = physW * 0.9;
+            canvas.width = physW * dpr;
+            canvas.height = physH * dpr;
+            canvas.style.width = physW + 'px';
+            canvas.style.height = physH + 'px';
+
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                grad.addColorStop(0, '#1a2630');
+                grad.addColorStop(1, '#0e161e');
+            } else {
+                grad.addColorStop(0, '#dce6ef');
+                grad.addColorStop(1, '#c0cedc');
+            }
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            const { scale, offsetX, offsetY } = viewTransform;
+            ctx.setTransform(scale * dpr, 0, 0, scale * dpr, offsetX * dpr, offsetY * dpr);
+
+            const proj = mapProjection;
+            const w = LOGIC_W,
+                h = LOGIC_H;
+
+            const southSeaFeatures = mapFeatures._southSea || [];
+            const mainFeatures = mapFeatures;
+
+            drawFeatures(mainFeatures, proj, w, h, false);
+
+            if (southSeaFeatures.length > 0) {
+                const sw = w * 0.22;
+                const sh = sw * 0.9;
+                const sx = w - sw - 14;
+                const sy = h - sh - 14;
+
+                ctx.save();
+                ctx.beginPath();
+                ctx.rect(sx - 4, sy - 4, sw + 8, sh + 8);
+                ctx.fillStyle = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'rgba(20,30,40,0.7)' :
+                    'rgba(255,255,255,0.5)';
+                ctx.fill();
+                ctx.strokeStyle = window.matchMedia('(prefers-color-scheme: dark)').matches ? '#4a6a8a' : '#8a9aaa';
+                ctx.lineWidth = 1;
+                ctx.strokeRect(sx - 4, sy - 4, sw + 8, sh + 8);
+                ctx.clip();
+
+                const west = 105,
+                    east = 122,
+                    south2 = 2,
+                    north2 = 22;
+                const scaleX2 = sw / (east - west);
+                const scaleY2 = sh / (north2 - south2);
+                const scale2 = Math.min(scaleX2, scaleY2) * 0.85;
+                const cx2 = (west + east) / 2;
+                const cy2 = (south2 + north2) / 2;
+                const offX2 = sw / 2 - cx2 * scale2;
+                const offY2 = sh / 2 + cy2 * scale2;
+                const smallProj2 = function(lon, lat) {
+                    const x = lon * scale2 + offX2;
+                    const y = -lat * scale2 + offY2;
+                    return [x, y];
+                };
+                ctx.translate(sx, sy);
+                drawFeatures(southSeaFeatures, smallProj2, sw, sh, true);
+                ctx.restore();
+
+                ctx.save();
+                ctx.fillStyle = window.matchMedia('(prefers-color-scheme: dark)').matches ? '#8a9aaa' : '#4a5a6a';
+                ctx.font = '10px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('南海诸岛', sx + sw / 2, sy + sh + 14);
+                ctx.restore();
+            }
+
+            drawPins(proj, w, h);
+
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+        }
+
+        function drawFeatures(features, proj, w, h, isSouthSea) {
+            const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+            for (const feature of features) {
+                const geometry = feature.geometry;
+                if (!geometry) continue;
+                const name = getFeatureName(feature);
+                if (!name) continue;
+
+                let paths = [];
+                if (geometry.type === 'Polygon') {
+                    paths = [geometry.coordinates];
+                } else if (geometry.type === 'MultiPolygon') {
+                    paths = geometry.coordinates;
+                } else continue;
+
+                for (const polygon of paths) {
+                    for (let ringIdx = 0; ringIdx < polygon.length; ringIdx++) {
+                        const ring = polygon[ringIdx];
+                        if (ring.length < 4) continue;
+                        ctx.beginPath();
+                        let first = true;
+                        for (const coord of ring) {
+                            const [x, y] = proj(coord[0], coord[1]);
+                            if (first) { ctx.moveTo(x, y);
+                                first = false; } else ctx.lineTo(x, y);
+                        }
+                        ctx.closePath();
+
+                        if (isSouthSea) {
+                            ctx.fillStyle = isDark ? 'rgba(60,120,180,0.25)' : 'rgba(60,120,180,0.15)';
+                        } else {
+                            const hue = (name.length * 37 + 180) % 360;
+                            const sat = isDark ? 35 : 45;
+                            const lig = isDark ? 30 : 72;
+                            ctx.fillStyle = `hsl(${hue}, ${sat}%, ${lig}%)`;
+                        }
+                        ctx.fill();
+
+                        ctx.strokeStyle = isDark ? '#4a6a8a' : '#8a9aaa';
+                        ctx.lineWidth = isSouthSea ? 0.6 : 1.2;
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function drawPins(proj, w, h) {
+            const pins = appData.pins || [];
+            if (!pins.length) return;
+
+            const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+            for (const pin of pins) {
+                const centroid = provinceCentroids[pin.province];
+                if (!centroid) continue;
+                let [x, y] = centroid;
+
+                const sameProv = pins.filter(p => p.province === pin.province);
+                const idx = sameProv.indexOf(pin);
+                if (idx > 0) {
+                    const offset = 16 + idx * 8;
+                    const angle = idx * 1.8;
+                    x += Math.cos(angle) * offset;
+                    y += Math.sin(angle) * offset * 0.6;
+                }
+
+                const size = 14;
+                const color = isDark ? '#e84444' : '#e03030';
+                const shadow = isDark ? '#a02020' : '#b02020';
+
+                ctx.save();
+                ctx.translate(x, y);
+
+                ctx.shadowColor = 'rgba(0,0,0,0.25)';
+                ctx.shadowBlur = 8;
+                ctx.shadowOffsetY = 2;
+
+                ctx.beginPath();
+                ctx.moveTo(0, -size * 1.2);
+                ctx.lineTo(-size * 0.5, size * 0.1);
+                ctx.lineTo(size * 0.5, size * 0.1);
+                ctx.closePath();
+                ctx.fillStyle = color;
+                ctx.fill();
+                ctx.shadowBlur = 0;
+
+                ctx.beginPath();
+                ctx.arc(0, -size * 0.9, size * 0.42, 0, Math.PI * 2);
+                ctx.fillStyle = color;
+                ctx.fill();
+                ctx.strokeStyle = shadow;
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.arc(-size * 0.14, -size * 1.02, size * 0.14, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255,255,255,0.45)';
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.arc(size * 0.1, -size * 0.72, size * 0.06, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255,255,255,0.2)';
+                ctx.fill();
+
+                ctx.restore();
+            }
+        }
+
+        // ================================================================
+        //  交互：点击检测
+        // ================================================================
+        let selectedProvince = null;
+
+        function screenToLogic(screenX, screenY) {
+            const rect = canvas.getBoundingClientRect();
+            const px = (screenX - rect.left) * (canvas.width / rect.width);
+            const py = (screenY - rect.top) * (canvas.height / rect.height);
+            const { scale, offsetX, offsetY } = viewTransform;
+            const dpr = window.devicePixelRatio || 1;
+            const logicX = (px / dpr - offsetX) / scale;
+            const logicY = (py / dpr - offsetY) / scale;
+            return { x: logicX, y: logicY };
+        }
+
+        canvas.addEventListener('click', function(e) {
+            if (!mapDataLoaded || !mapFeatures.length) return;
+            const { x, y } = screenToLogic(e.clientX, e.clientY);
+            const hit = hitTestProvince(x, y);
+            if (hit) {
+                selectedProvince = hit;
+                showModal(hit);
+            }
+        });
+
+        canvas.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            const touch = e.changedTouches[0];
+            const { x, y } = screenToLogic(touch.clientX, touch.clientY);
+            const hit = hitTestProvince(x, y);
+            if (hit) {
+                selectedProvince = hit;
+                showModal(hit);
+            }
+        }, { passive: false });
+
+        function hitTestProvince(logicX, logicY) {
+            if (!mapProjection || !mapFeatures.length) return null;
+            const proj = mapProjection;
+
+            const features = mapFeatures;
+            for (const feature of features) {
+                const geometry = feature.geometry;
+                if (!geometry) continue;
+                const name = getFeatureName(feature);
+                if (!name) continue;
+
+                let paths = [];
+                if (geometry.type === 'Polygon') {
+                    paths = [geometry.coordinates];
+                } else if (geometry.type === 'MultiPolygon') {
+                    paths = geometry.coordinates;
+                } else continue;
+
+                for (const polygon of paths) {
+                    if (polygon.length === 0) continue;
+                    const ring = polygon[0];
+                    if (ring.length < 4) continue;
+                    ctx.beginPath();
+                    let first = true;
+                    for (const coord of ring) {
+                        const [x, y] = proj(coord[0], coord[1]);
+                        if (first) { ctx.moveTo(x, y);
+                            first = false; } else ctx.lineTo(x, y);
+                    }
+                    ctx.closePath();
+                    if (ctx.isPointInPath(logicX, logicY)) {
+                        return name;
+                    }
+                }
+            }
+            return null;
+        }
+
+        // ================================================================
+        //  缩放 / 平移控制
+        // ================================================================
+        function updateView(scaleDelta, centerX, centerY) {
+            const { scale, offsetX, offsetY } = viewTransform;
+            let newScale = scale * scaleDelta;
+            newScale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, newScale));
+            const ratio = newScale / scale;
+            const newOffsetX = centerX - (centerX - offsetX) * ratio;
+            const newOffsetY = centerY - (centerY - offsetY) * ratio;
+            viewTransform.scale = newScale;
+            viewTransform.offsetX = newOffsetX;
+            viewTransform.offsetY = newOffsetY;
+            renderMap();
+        }
+
+        function zoomAtCenter(delta) {
+            const cx = LOGIC_W / 2;
+            const cy = LOGIC_H / 2;
+            updateView(delta, cx, cy);
+        }
+
+        canvas.addEventListener('wheel', function(e) {
+            e.preventDefault();
+            const delta = e.deltaY > 0 ? 0.9 : 1.1;
+            const { x, y } = screenToLogic(e.clientX, e.clientY);
+            updateView(delta, x, y);
+        }, { passive: false });
+
+        let lastTouchDist = 0;
+        let touchCenter = { x: 0, y: 0 };
+
+        canvas.addEventListener('touchstart', function(e) {
+            if (e.touches.length === 2) {
+                const t1 = e.touches[0];
+                const t2 = e.touches[1];
+                const dx = t1.clientX - t2.clientX;
+                const dy = t1.clientY - t2.clientY;
+                lastTouchDist = Math.hypot(dx, dy);
+                const cx = (t1.clientX + t2.clientX) / 2;
+                const cy = (t1.clientY + t2.clientY) / 2;
+                const logic = screenToLogic(cx, cy);
+                touchCenter.x = logic.x;
+                touchCenter.y = logic.y;
+            }
+        }, { passive: true });
+
+        canvas.addEventListener('touchmove', function(e) {
+            if (e.touches.length === 2) {
+                e.preventDefault();
+                const t1 = e.touches[0];
+                const t2 = e.touches[1];
+                const dx = t1.clientX - t2.clientX;
+                const dy = t1.clientY - t2.clientY;
+                const dist = Math.hypot(dx, dy);
+                if (lastTouchDist > 0) {
+                    const scaleDelta = dist / lastTouchDist;
+                    updateView(scaleDelta, touchCenter.x, touchCenter.y);
+                }
+                lastTouchDist = dist;
+                const cx = (t1.clientX + t2.clientX) / 2;
+                const cy = (t1.clientY + t2.clientY) / 2;
+                const logic = screenToLogic(cx, cy);
+                touchCenter.x = logic.x;
+                touchCenter.y = logic.y;
+            }
+        }, { passive: false });
+
+        canvas.addEventListener('touchend', function(e) {
+            lastTouchDist = 0;
+        }, { passive: true });
+
+        document.getElementById('zoomInBtn').addEventListener('click', function() { zoomAtCenter(1.2); });
+        document.getElementById('zoomOutBtn').addEventListener('click', function() { zoomAtCenter(0.8); });
+        document.getElementById('zoomResetBtn').addEventListener('click', function() {
+            viewTransform.scale = 1;
+            viewTransform.offsetX = 0;
+            viewTransform.offsetY = 0;
+            renderMap();
+        });
+
+        // ================================================================
+        //  弹窗（标注）
+        // ================================================================
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalProvince = document.getElementById('modalProvince');
+        const inputName = document.getElementById('inputName');
+        const inputCity = document.getElementById('inputCity');
+        const inputSchool = document.getElementById('inputSchool');
+
+        function showModal(province) {
+            modalProvince.innerHTML = `省份：<strong>${province}</strong>`;
+            inputName.value = '';
+            inputCity.value = '';
+            inputSchool.value = '';
+            modalOverlay.classList.add('active');
+            setTimeout(() => inputName.focus(), 100);
+            modalOverlay.dataset.province = province;
+        }
+
+        function closeModal() {
+            modalOverlay.classList.remove('active');
+            selectedProvince = null;
+        }
+
+        document.getElementById('modalCancel').addEventListener('click', closeModal);
+        modalOverlay.addEventListener('click', function(e) {
+            if (e.target === modalOverlay) closeModal();
+        });
+
+        document.getElementById('modalConfirm').addEventListener('click', function() {
+            const province = modalOverlay.dataset.province;
+            const name = inputName.value.trim();
+            const city = inputCity.value.trim();
+            const school = inputSchool.value.trim();
+
+            if (!name) { inputName.focus();
+                inputName.style.borderColor = '#d44'; return; }
+            if (!city) { inputCity.focus();
+                inputCity.style.borderColor = '#d44'; return; }
+            inputName.style.borderColor = '';
+            inputCity.style.borderColor = '';
+
+            appData.pins.push({
+                id: genId(),
+                province: province,
+                name: name,
+                city: city,
+                school: school || '',
+                timestamp: Date.now()
+            });
+
+            persistAndRefresh();
+            closeModal();
+            showToast(`✅ ${name} 已标注在 ${province}`);
+        });
+
+        inputName.addEventListener('keydown', function(e) { if (e.key === 'Enter') inputCity.focus(); });
+        inputCity.addEventListener('keydown', function(e) { if (e.key === 'Enter') inputSchool.focus(); });
+        inputSchool.addEventListener('keydown', function(e) { if (e.key === 'Enter') document.getElementById('modalConfirm')
+                .click(); });
+
+        // ================================================================
+        //  导入腾讯文档
+        // ================================================================
+        const importModal = document.getElementById('importModal');
+        const importText = document.getElementById('importText');
+        const importStatus = document.getElementById('importStatus');
+
+        document.getElementById('importBtn').addEventListener('click', function() {
+            importText.value = '';
+            importStatus.textContent = '';
+            importModal.classList.add('active');
+        });
+
+        document.getElementById('importCancel').addEventListener('click', function() {
+            importModal.classList.remove('active');
+        });
+        importModal.addEventListener('click', function(e) {
+            if (e.target === importModal) importModal.classList.remove('active');
+        });
+
+        document.getElementById('importConfirm').addEventListener('click', function() {
+            const raw = importText.value;
+            if (!raw.trim()) {
+                importStatus.textContent = '⚠️ 请粘贴数据';
+                importStatus.style.color = '#d44';
+                return;
+            }
+
+            const lines = raw.split('\n').filter(line => line.trim() !== '');
+            let added = 0;
+            let errors = 0;
+            const provinceNames = new Set(Object.keys(provinceCentroids));
+
+            for (const line of lines) {
+                let parts = line.split('\t');
+                if (parts.length < 2) {
+                    parts = line.split(',').map(s => s.trim());
+                } else {
+                    parts = parts.map(s => s.trim());
+                }
+                if (parts.length < 2) {
+                    errors++;
+                    continue;
+                }
+                const name = parts[0];
+                const province = parts[1];
+                const city = parts.length > 2 ? parts[2] : '';
+                const school = parts.length > 3 ? parts[3] : '';
+
+                if (!name || !province) {
+                    errors++;
+                    continue;
+                }
+
+                let matchedProvince = null;
+                const cleanProv = province.replace(/[省市区]/g, '').trim();
+                for (const p of provinceNames) {
+                    const cleanP = p.replace(/[省市区]/g, '').trim();
+                    if (cleanP === cleanProv) {
+                        matchedProvince = p;
+                        break;
+                    }
+                }
+                if (!matchedProvince && provinceNames.has(province)) {
+                    matchedProvince = province;
+                }
+                if (!matchedProvince) {
+                    errors++;
+                    continue;
+                }
+
+                const exists = appData.pins.some(p => p.name === name && p.province === matchedProvince);
+                if (exists) {
+                    errors++;
+                    continue;
+                }
+
+                appData.pins.push({
+                    id: genId(),
+                    province: matchedProvince,
+                    name: name,
+                    city: city || '未知',
+                    school: school || '',
+                    timestamp: Date.now()
+                });
+                added++;
+            }
+
+            if (added > 0) {
+                persistAndRefresh();
+                importStatus.textContent = `✅ 成功导入 ${added} 条数据，${errors} 条忽略或错误`;
+                importStatus.style.color = '#2a5a8c';
+                importText.value = '';
+                setTimeout(() => {
+                    importModal.classList.remove('active');
+                }, 1500);
+            } else {
+                importStatus.textContent = `⚠️ 未能导入任何数据，请检查格式。错误数: ${errors}`;
+                importStatus.style.color = '#d44';
+            }
+        });
+
+        // ================================================================
+        //  渲染: 图钉榜 & 动态广场
+        // ================================================================
+        function renderPinList() {
+            const container = document.getElementById('pinList');
+            const pins = appData.pins || [];
+            const countLabel = document.getElementById('pinCountLabel');
+
+            countLabel.textContent = `共 ${pins.length} 位同学`;
+
+            if (!pins.length) {
+                container.innerHTML = `<div class="pin-empty">暂无标注，去地图上留下你的红色图钉吧 🗺️</div>`;
+                return;
+            }
+
+            const sorted = [...pins].sort((a, b) => b.timestamp - a.timestamp);
+
+            let html = '';
+            for (const pin of sorted) {
+                html += `
+                    <div class="pin-card">
+                        <div class="pin-icon">📍</div>
+                        <div class="info">
+                            <div class="name">${escHtml(pin.name)}</div>
+                            <div class="city">🏙️ ${escHtml(pin.city)}</div>
+                            ${pin.school ? `<div class="school">🎓 ${escHtml(pin.school)}</div>` : ''}
+                            <div class="prov">${escHtml(pin.province)}</div>
+                        </div>
+                        <button class="del-btn" data-id="${pin.id}" aria-label="删除标注">✕</button>
+                    </div>
+                `;
+            }
+            container.innerHTML = html;
+
+            container.querySelectorAll('.del-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = this.dataset.id;
+                    if (confirm('确定要删除这条标注吗？')) {
+                        appData.pins = appData.pins.filter(p => p.id !== id);
+                        persistAndRefresh();
+                    }
+                });
+            });
+        }
+
+        function renderFeed() {
+            const container = document.getElementById('feedList');
+            const feeds = appData.feeds || [];
+            const countLabel = document.getElementById('feedCountLabel');
+
+            countLabel.textContent = `共 ${feeds.length} 条`;
+
+            if (!feeds.length) {
+                container.innerHTML = `<div class="feed-empty">还没有动态，快来分享你的故事吧 ✨</div>`;
+                return;
+            }
+
+            const sorted = [...feeds].sort((a, b) => b.timestamp - a.timestamp);
+
+            let html = '';
+            for (const feed of sorted) {
+                const timeStr = formatTime(feed.timestamp);
+                html += `
+                    <div class="feed-item">
+                        <div class="feed-header">
+                            <span class="feed-author">👤 ${escHtml(feed.author || '匿名')}</span>
+                            <span class="feed-time">${timeStr}</span>
+                            <button class="feed-del" data-id="${feed.id}">✕ 删除</button>
+                        </div>
+                        <div class="feed-text">${escHtml(feed.text)}</div>
+                        ${feed.image ? `<img class="feed-img" src="${feed.image}" alt="动态配图" loading="lazy">` : ''}
+                    </div>
+                `;
+            }
+            container.innerHTML = html;
+
+            container.querySelectorAll('.feed-del').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = this.dataset.id;
+                    if (confirm('确定删除这条动态吗？')) {
+                        appData.feeds = appData.feeds.filter(f => f.id !== id);
+                        persistAndRefresh();
+                    }
+                });
+            });
+        }
+
+        // ================================================================
+        //  发布动态
+        // ================================================================
+        const feedInput = document.getElementById('feedInput');
+        const feedImageInput = document.getElementById('feedImageInput');
+        const feedPreviewImg = document.getElementById('feedPreviewImg');
+        const feedImageName = document.getElementById('feedImageName');
+        let feedImageData = null;
+
+        feedImageInput.addEventListener('change', function() {
+            const file = this.files[0];
+            if (!file) {
+                feedImageData = null;
+                feedPreviewImg.classList.remove('show');
+                feedImageName.textContent = '';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                feedImageData = e.target.result;
+                feedPreviewImg.src = feedImageData;
+                feedPreviewImg.classList.add('show');
+                feedImageName.textContent = file.name;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        document.getElementById('feedSubmitBtn').addEventListener('click', function() {
+            const text = feedInput.value.trim();
+            if (!text && !feedImageData) {
+                feedInput.focus();
+                feedInput.style.borderColor = '#d44';
+                setTimeout(() => feedInput.style.borderColor = '', 1500);
+                return;
+            }
+
+            const pins = appData.pins || [];
+            const lastPin = pins.length ? pins[pins.length - 1] : null;
+            const author = lastPin ? lastPin.name : '匿名同学';
+
+            appData.feeds.push({
+                id: genId(),
+                author: author,
+                text: text || '分享了一张图片 📸',
+                image: feedImageData || '',
+                timestamp: Date.now()
+            });
+
+            feedInput.value = '';
+            feedImageData = null;
+            feedImageInput.value = '';
+            feedPreviewImg.classList.remove('show');
+            feedImageName.textContent = '';
+
+            persistAndRefresh();
+            showToast('📝 动态发布成功！');
+        });
+
+        // ================================================================
+        //  统计 & 渲染
+        // ================================================================
+        function updateStats() {
+            const pins = appData.pins || [];
+            const feeds = appData.feeds || [];
+            const provinces = new Set(pins.map(p => p.province));
+            document.getElementById('statPins').textContent = pins.length;
+            document.getElementById('statProvinces').textContent = provinces.size;
+            document.getElementById('statFeeds').textContent = feeds.length;
+        }
+
+        function renderAll() {
+            renderPinList();
+            renderFeed();
+            updateStats();
+            if (mapDataLoaded) {
+                renderMap();
+            }
+        }
+
+        // ================================================================
+        //  标题编辑
+        // ================================================================
+        const brandInput = document.getElementById('brandInput');
+        brandInput.value = loadBrand();
+
+        brandInput.addEventListener('change', function() {
+            const val = this.value.trim() || '思诚502';
+            this.value = val;
+            saveBrand(val);
+            document.title = val + ' · 毕业去向地图';
+        });
+
+        brandInput.addEventListener('blur', function() {
+            const val = this.value.trim() || '思诚502';
+            this.value = val;
+            saveBrand(val);
+            document.title = val + ' · 毕业去向地图';
+        });
+
+        brandInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                this.blur();
+            }
+        });
+
+        // ================================================================
+        //  保存 / 打印
+        // ================================================================
+        document.getElementById('saveBtn').addEventListener('click', function() {
+            persistAndRefresh();
+        });
+
+        document.getElementById('printBtn').addEventListener('click', function() {
+            window.print();
+        });
+
+        // ================================================================
+        //  Tab 切换 (ARIA)
+        // ================================================================
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const panels = {
+            'panel-map': document.getElementById('panel-map'),
+            'panel-pins': document.getElementById('panel-pins'),
+            'panel-feed': document.getElementById('panel-feed'),
+        };
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const panelId = this.dataset.panel;
+                tabBtns.forEach(b => b.setAttribute('aria-selected', 'false'));
+                this.setAttribute('aria-selected', 'true');
+                Object.keys(panels).forEach(key => {
+                    panels[key].dataset.active = (key === panelId) ? 'true' : 'false';
+                });
+                if (panelId === 'panel-map' && mapDataLoaded) {
+                    renderMap();
+                }
+            });
+
+            btn.addEventListener('keydown', function(e) {
+                const btns = Array.from(tabBtns);
+                const idx = btns.indexOf(this);
+                if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    const next = (idx + 1) % btns.length;
+                    btns[next].click();
+                    btns[next].focus();
+                } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    const prev = (idx - 1 + btns.length) % btns.length;
+                    btns[prev].click();
+                    btns[prev].focus();
+                }
+            });
+        });
+
+        // ================================================================
+        //  音乐控制
+        // ================================================================
+        const audio = document.getElementById('bgAudio');
+        const musicToggle = document.getElementById('musicToggle');
+        let musicPlaying = false;
+
+        musicToggle.addEventListener('click', function() {
+            if (musicPlaying) {
+                audio.pause();
+                musicPlaying = false;
+                this.textContent = '🔇';
+            } else {
+                audio.play().catch(() => {});
+                musicPlaying = true;
+                this.textContent = '🔊';
+            }
+        });
+
+        document.addEventListener('click', function initAudio() {
+            if (!musicPlaying) {
+                audio.play().catch(() => {});
+                musicPlaying = true;
+                musicToggle.textContent = '🔊';
+            }
+            document.removeEventListener('click', initAudio);
+        }, { once: true });
+
+        document.addEventListener('visibilitychange', function() {
+            if (!document.hidden && musicPlaying) {
+                audio.play().catch(() => {});
+            }
+        });
+
+        // ================================================================
+        //  ESC 关闭弹窗
+        // ================================================================
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+                importModal.classList.remove('active');
+            }
+        });
+
+        // ================================================================
+        //  窗口resize & 深色模式
+        // ================================================================
+        let resizeTimer;
+        window.addEventListener('resize', function() {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                if (mapDataLoaded) renderMap();
+            }, 250);
+        });
+
+        const darkMedia = window.matchMedia('(prefers-color-scheme: dark)');
+        darkMedia.addEventListener('change', function() {
+            if (mapDataLoaded) renderMap();
+        });
+
+        // ================================================================
+        //  初始化
+        // ================================================================
+        async function init() {
+            renderAll();
+            await loadMapData();
+            if (mapDataLoaded) {
+                renderMap();
+                renderAll();
+            }
+            saveData(appData);
+            document.title = (brandInput.value || '思诚502') + ' · 毕业去向地图';
+        }
+
+        init();
+
+        console.log('🗺️ 毕业去向地图 · 界面已美化');
+        console.log('📌 数据存储于 localStorage，支持跨标签页同步');
+        console.log('📝 动态广场支持文字与图片 (Base64)');
+        console.log('🎵 背景音乐: Oli Silk - Chill or Be Chilled');
+        console.log('🌐 地图数据来源: 阿里云 DataV (优先) + 备用CDN');
+        console.log('✏️ 点击标题可自定义名称');
+    </script>
+</body>
+</html>
